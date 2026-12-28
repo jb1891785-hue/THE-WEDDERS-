@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+/* PALETTE 168 — NATURAL GRADIENT (exact Atlas system) */
+@theme {
+  --color-atlas-950: #474138;
+  --color-atlas-900: #554d41;
+  --color-atlas-800: #635849;
+  --color-atlas-700: #706351;
+  --color-atlas-600: #7e6e57;
+  --color-atlas-500: #8b795e;
+  --color-atlas-400: #998363;
+  --color-atlas-300: #a78d68;
+  --color-atlas-200: #b4976c;
+  --color-atlas-100: #c2a070;
+  --color-core: #c6a77a;
+  --color-ivory: #faf6ef;
+  --color-cream: #f3ecdf;
+  --color-linen: #efe6d4;
+  --color-paper: #fffdf8;
+
+  --font-display: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --font-sans: "Jost", "Avenir Next", system-ui, -apple-system, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.001s !important; transition-duration: 0.001s !important; }
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-ivory);
+  color: var(--color-atlas-950);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection { background: #c6a77a; color: #474138; }
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #efe6d4; }
+::-webkit-scrollbar-thumb { background: #998363; border-radius: 8px; border: 2px solid #efe6d4; }
+
+.font-display { font-family: var(--font-display); }
+
+.eyebrow {
+  font-size: 0.68rem; letter-spacing: 0.42em; text-transform: uppercase;
+  font-weight: 500; color: #8b795e;
+}
+.eyebrow-light { color: #c2a070; }
+
+.hairline { height: 1px; background: linear-gradient(90deg, transparent, #b4976c, transparent); }
+
+.grain::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .05; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+}
+
+.img-zoom img { transition: transform 1.4s cubic-bezier(.19,1,.22,1), filter 1.4s; }
+.img-zoom:hover img { transform: scale(1.06); }
+
+.link-line { position: relative; }
+.link-line::after {
+  content: ""; position: absolute; left: 0; bottom: -4px; height: 1px; width: 100%;
+  background: currentColor; transform: scaleX(0); transform-origin: right;
+  transition: transform .5s cubic-bezier(.19,1,.22,1);
+}
+.link-line:hover::after, .link-line:focus-visible::after { transform: scaleX(1); transform-origin: left; }
+
+input[type="range"] { -webkit-appearance: none; appearance: none; height: 2px; background: linear-gradient(90deg, #c6a77a, #998363); border-radius: 2px; outline-offset: 4px; }
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%;
+  background: #faf6ef; border: 2px solid #8b795e; box-shadow: 0 2px 10px rgba(71,65,56,.35); cursor: pointer;
+}
+input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: #faf6ef; border: 2px solid #8b795e; cursor: pointer; }
+
+.field {
+  width: 100%; background: transparent; border: 0;
+  border-bottom: 1px solid #d8c9ae; padding: 0.65rem 0.1rem; font-size: 0.95rem; color: #474138;
+  outline: none; transition: border-color .3s; border-radius: 0;
+}
+.field:focus { border-bottom-color: #8b795e; }
+.field::placeholder { color: #a78d68; }
+select.field option { background: #fffdf8; }
+
+@keyframes scrollPulse { 0%{transform:translateY(0);opacity:1} 70%{transform:translateY(12px);opacity:0} 100%{transform:translateY(0);opacity:0} }
+.scroll-dot { animation: scrollPulse 2.2s ease-in-out infinite; }
+
+@keyframes floatY { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+.floaty { animation: floatY 6s ease-in-out infinite; }
+
+@keyframes spinSlow { to { transform: rotate(360deg); } }
+.spin-slow { animation: spinSlow 22s linear infinite; }
+
+.vertical-text { writing-mode: vertical-rl; }
+
+:focus-visible { outline: 2px solid #8b795e; outline-offset: 3px; }
